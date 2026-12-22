@@ -26,14 +26,14 @@ pub enum Preset {
     // Styles after producers and engineers. Original names only: mastering
     // leans a record toward a sound, it cannot recreate an arrangement,
     // a room or a mix.
-    /// Dense, loud mono for AM radio (after Phil Spector's singles).
+    /// Dense, loud mono for AM radio: the early-60s wall-of-sound single.
     DenseMono45,
-    /// Smooth mono album, layered detail kept (after Brian Wilson's mid-60s albums).
+    /// Smooth mono album, layered detail kept: the mid-60s orchestral pop album.
     PocketSymphonyMono,
-    /// Light-touch London stereo for strings and brass (after George Martin's arrangements).
+    /// Light-touch London stereo for strings and brass arrangements.
     OrchestralLondon,
-    /// Flat, wide, hi-fi 1970 Hollywood stereo (after Stephen Desper's own account of
-    /// cutting Sunflower).
+    /// Flat, wide, hi-fi 1970 Hollywood stereo, after published first-hand
+    /// accounts of cutting that era's records.
     WideHollywoodStereo,
     /// The same, with the Space stage left neutral, to run ahead of the
     /// separate Ambit plug-in so the widening does not stack.
@@ -202,11 +202,10 @@ impl ChainSettings {
                 s.vari_mu.threshold_db = -16.0;
                 s.vari_mu.time = 2;
                 s.vari_mu.output_db = 10.0;
-                // The chamber as "glue" (Larry Levine: the echo "enhanced the
-                // melding of the wall of sound, but it didn't create it"):
-                // plenty of a small, dark plaster room sitting right behind
-                // the music. Next to no pre-delay, since Spector said he used
-                // little tape echo; dark, for 12-inch speakers and ribbon mics.
+                // The chamber as glue that melds the sound rather than makes
+                // it: plenty of a small, dark plaster room sitting right
+                // behind the music. Next to no pre-delay (little tape echo);
+                // dark, as 12-inch speakers and ribbon mics were.
                 s.chamber = ChamberSettings { return_level: 0.25, decay_s: 1.8, predelay_ms: 8.0, tone_hz: 3_500.0 };
                 s
             }
@@ -225,10 +224,9 @@ impl ChainSettings {
                 s.vari_mu.threshold_db = -10.0;
                 s.vari_mu.time = 3;
                 s.vari_mu.output_db = 7.0;
-                // Less room than the wall of sound, and clearer. Wilson moved
-                // vocals off Capitol's chambers for Western's, put reverb on
-                // chosen parts (the timpani) rather than the whole band, and
-                // his Columbia vocals were cut dry. A lighter return with a
+                // Less room than the wall of sound, and clearer: on these
+                // records reverb went on chosen parts rather than the whole
+                // band, and some vocals were cut dry. A lighter return with a
                 // little pre-delay keeps the layers in front of the room.
                 s.chamber = ChamberSettings { return_level: 0.10, decay_s: 1.6, predelay_ms: 25.0, tone_hz: 5_000.0 };
                 s
@@ -253,11 +251,10 @@ impl ChainSettings {
                 s
             }
             Preset::WideHollywoodStereo => {
-                // Desper, on his own Sunflower (1970) cut: groove response
-                // "30 to 15k within a dB", "solid bass ... below 40 Hz",
-                // cut on a Neumann lathe for a "high fidelity" sound rather
-                // than the Scully's "more commercial" one, and against the
-                // reissue habit of "adding top-end". So: flat top, stereo
+                // From first-hand accounts of a 1970 Hollywood cut: groove
+                // response 30 Hz to 15 kHz within a dB, solid bass below
+                // 40 Hz, a hi-fi lathe rather than a commercial one, and no
+                // added top end. So: flat top, stereo
                 // bass down to 30 Hz, light slow limiting, clean 30 ips tape,
                 // mid and side limited apart to keep the spatial content.
                 let mut s = Self::voiced(Voicing::WestCoast65);

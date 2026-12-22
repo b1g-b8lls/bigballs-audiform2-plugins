@@ -1,10 +1,10 @@
-//! Ambit: a stereo "conditioning" width processor after the method that
-//! Stephen Desper published in US patent 5,412,731 (its earliest parent
-//! filed 1982). The patent lapsed for unpaid maintenance fees in 1999, so
-//! the method is public. Only the patent's text is followed; no product,
-//! code or name of his is used.
+//! Ambit: a stereo "conditioning" width processor after the method
+//! published in US patents 5,412,731 (filed 1990, earliest parent 1982;
+//! lapsed for unpaid maintenance fees in 1999) and 5,896,456 (filed 1995,
+//! the same disclosure; long expired), so the method is public. Only the
+//! patents' text is followed; no product, code or product name is used.
 //!
-//! The signal path, as the patent's FIG. 5 describes it:
+//! The signal path, as the patents' FIG. 5 describes it:
 //!
 //! 1. The difference signal L - R is taken from the input.
 //! 2. It is high-passed at about 300 Hz with an 18 dB/octave slope, so the
