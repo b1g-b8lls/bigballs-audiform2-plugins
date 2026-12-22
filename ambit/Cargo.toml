@@ -1,0 +1,14 @@
+[package]
+name = "ambit"
+description = "Ambit: a stereo field conditioner after a lapsed 1980s width patent, as a native AudiForm 2 plug-in"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cutroom-dsp = { path = "../cutroom-dsp" }
+af2-plugin = { git = "https://github.com/AudiFormer/AudiForm2", rev = "71ad938a75684bd9712d1b1811ed23d815f70392" }
