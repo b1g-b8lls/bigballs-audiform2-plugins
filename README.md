@@ -1,59 +1,62 @@
-# AudiForm 2 plug-ins
+# Cutroom and Ambit
 
-John's native Rust plug-ins and extras for [AudiForm 2](https://github.com/AudiFormer/AudiForm2).
+Two free plug-ins for [AudiForm 2](https://github.com/AudiFormer/AudiForm2), the open-source audio editor.
 
-## cutroom-dsp
+- **Cutroom** gives your music the sound of a 1960s record: tape, warm EQ, a vintage limiter and the final cut to vinyl, all on one console.
+- **Ambit** makes a stereo mix sound wider and roomier without hurting how it sounds in mono.
 
-The DSP stages of **Cutroom** (working name), a cut-to-disc mastering chain voiced
-after two mid-1960s studio systems, "West Coast '65" and "London '65". Four stages
-run in a fixed order:
+![Cutroom](docs/cutroom.png)
+![Ambit](docs/ambit.png)
 
-1. `tape`: tape replay (pre-emphasis, asymmetric saturation, head bump, HF roll-off, wow and flutter, hiss)
-2. `eq`: passive program EQ with valve make-up
-3. `limiter`: variable-mu limiter (West Coast) or cutting-room peak limiter (London)
-4. `cut`: RIAA-path HF limiter, elliptical bass-to-mono filter, optional playback colour
+## Install
 
-`chain` wires them together with the two voicings and four presets. Nothing in
-`tick` allocates, locks or blocks.
+1. Install [AudiForm 2](https://github.com/AudiFormer/AudiForm2).
+2. Install [Rust](https://rustup.rs). The installer uses it to build the plug-ins.
+3. Download this project and open its folder.
+4. Run the installer:
+   - **Windows:** right-click `install.ps1` and choose **Run with PowerShell**. If Windows blocks it, open PowerShell in the folder and run `powershell -ExecutionPolicy Bypass -File install.ps1`.
+   - **Mac or Linux:** open a terminal in the folder and run `sh install.sh`.
+5. In AudiForm 2, open the **Audio Plug-In Manager** and press **Reload Native Plug-ins**.
 
-## cutroom
+Cutroom appears under **Mastering** and Ambit under **Stereo**. Both come with ready-made presets: pick one from the presets row at the top of the plug-in window.
 
-The AudiForm 2 plug-in: the chain wrapped with AudiForm 2's native plug-in SDK
-(`af2-plugin`, pinned to a known AudiForm2 commit). 33 automatable parameters in
-six sections (Chain, Tape, Program EQ, Limiter, Cut, Output, plus per-stage
-bypass), reported latency for delay compensation, and six presets in
-`cutroom/presets/` (the four starting presets and each chain's defaults). For now
-AudiForm 2 draws its generic device panel from the parameters; a panel of its own
-comes later.
+## Cutroom
 
-Install (Windows: `install.ps1`; macOS and Linux: `install.sh`), then press
-Reload Native Plug-ins in AudiForm 2's Audio Plug-In Manager. Cutroom shows under
-Mastering. Load a preset from the presets row in its window.
+A mastering console that works like a 1960s record-cutting room. Choose one of two sounds with the **Chain** knob:
 
-After changing a preset in `cutroom-dsp/src/chain.rs`, rewrite the files with
-`cargo run -p cutroom --example presets`.
+- **West Coast '65:** bright, punchy and loud, with a smooth valve limiter.
+- **London '65:** softer and more polished, with a fast cutting-room limiter.
 
-```sh
-cargo test
-cargo run --release --example render                  # built-in test program
-cargo run --release --example render -- song.wav out  # your own file
-```
+Your audio runs through these sections, left to right on the console:
 
-Design notes and sources: see the spec doc "Vintage mastering plugin: research and spec".
+| Section | What it does |
+|---|---|
+| Tape | The warmth, low-end bump and slight wobble of a tape machine |
+| Program EQ | Gentle bass and treble shaping |
+| Chamber | Echo from a real-sounding reverb room |
+| Limiter | Evens out the level and makes it louder |
+| Space | Widens the stereo while keeping the bass centred |
+| Cut | The final step to vinyl: tames harsh treble and keeps the bass in mono |
+| Output | Final level and a mono switch |
+
+Tape, Program EQ, Chamber, Limiter and Cut each have a green lamp. Click it to switch that section off.
 
 ## Ambit
 
-`ambit/` is a separate plug-in: a stereo field conditioner after the method
-in US patent 5,412,731 (lapsed 1999). The difference signal is high-passed
-at 300 Hz (18 dB/oct), delayed by Distance (a virtual boundary 0 to 30 ft
-away), set in level by Space (or automatically, toward Target, with Rise and
-Fall times), lifted 2 dB near 1.5 kHz for the left and
-3 kHz for the right, then added to the left and taken from the right. A mono
-gate with its own threshold, a phase warning lamp, a latching Protect alarm
-and clip lamp with Reset, and an optional Mono Guard (same EQ on both
-sides, so the mono sum is exact) round it out. Its panel is its own 1970s
-rack unit. A four-channel WAV (front L/R, rear L/R) renders in the patents'
-four-bus form; the host itself is stereo only. Pair it with Cutroom's
-"Wide Hollywood for Ambit" preset, which leaves Cutroom's Space stage off.
-Render a file through it with
-`cargo run --release -p ambit --example ambit_render -- in.wav out.wav "Hollywood matrix"`.
+A stereo widener. It adds a sense of space to the sides of the mix but leaves the centre and the bass alone.
+
+- **Space** sets how much width it adds.
+- **Distance** sets how far away the room sounds, from 0 to 30 feet.
+- **Auto** adjusts the width for you, aiming for the **Target** shown on the meter.
+- **Mono Guard** makes sure the mix sounds the same when played in mono.
+- The **Phase** lamp warns you if the width could make the mix lose level in mono.
+
+To use Ambit with Cutroom, load Cutroom's **Wide Hollywood for Ambit** preset, so the two don't both widen the mix.
+
+## For developers
+
+The plug-ins are written in Rust. Run the tests with `cargo test`. The code is in `cutroom-dsp` (the sound), `cutroom` and `ambit` (the plug-ins and their panels).
+
+## Licence
+
+Free to use, change and share, under your choice of the [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE) licence.
