@@ -1,61 +1,50 @@
-# Cutroom and Ambit
+# Plug-ins for AudiForm 2
 
-Two free plug-ins for [AudiForm 2](https://github.com/AudiFormer/AudiForm2), the open-source audio editor.
+Free effects and instruments for [AudiForm 2](https://github.com/AudiFormer/AudiForm2), the open-source audio editor.
 
-- **Cutroom** gives your music the sound of a 1960s record: tape, warm EQ, a vintage limiter and the final cut to vinyl, all on one console.
-- **Ambit** makes a stereo mix sound wider and roomier without hurting how it sounds in mono.
+- **[Cutroom](docs/plugins.md#cutroom)** gives your music the sound of a 1960s record: tape, warm EQ, a vintage limiter and the final cut to vinyl, all on one console.
+- **[Ambit](docs/plugins.md#ambit)** makes a stereo mix sound wider and roomier without hurting how it sounds in mono.
+- **[Vintage keyboards](docs/plugins.md#vintage-keyboards)** are five instruments to play: an organ, a mono synth, a piano, a string machine and a funk clav.
 
 ![Cutroom](docs/cutroom.png)
 ![Ambit](docs/ambit.png)
+![Vintage Tonewheel Organ, one of the five keyboards](docs/keyboards.png)
 
 ## Install
 
 1. Install [AudiForm 2](https://github.com/AudiFormer/AudiForm2).
-2. Install [Rust](https://rustup.rs). The installer uses it to build the plug-ins.
-3. Download this project and open its folder.
-4. Run the installer:
-   - **Windows:** right-click `install.ps1` and choose **Run with PowerShell**. If Windows blocks it, open PowerShell in the folder and run `powershell -ExecutionPolicy Bypass -File install.ps1`.
-   - **Mac or Linux:** open a terminal in the folder and run `sh install.sh`.
+2. Install [Rust](https://rustup.rs). The installers use it to build the plug-ins.
+3. Download this project: press the green **Code** button at the top of this page, choose **Download ZIP**, and unzip it.
+4. Run the installer for what you want. You can run both.
+
+   | To get | Open this folder | Windows | Mac or Linux |
+   |---|---|---|---|
+   | Cutroom and Ambit | the main folder | `install.ps1` | `sh install.sh` |
+   | The five keyboards | `keyboards` | `install-af2.ps1` | `sh install-af2.sh` |
+
+   - **Windows:** right-click the file and choose **Run with PowerShell**. If Windows blocks it, open PowerShell in that folder and run `powershell -ExecutionPolicy Bypass -File install.ps1`, with the name of the file you need.
+   - **Mac or Linux:** open a terminal in that folder and run the command.
 5. In AudiForm 2, open the **Audio Plug-In Manager** and press **Reload Native Plug-ins**.
 
-Cutroom appears under **Mastering** and Ambit under **Stereo**. Both come with ready-made presets: pick one from the presets row at the top of the plug-in window.
+Where to find them in AudiForm 2:
 
-## Cutroom
+- **Cutroom** is under **Mastering** and **Ambit** is under **Stereo**. Pick a ready-made preset from the row at the top of the plug-in window.
+- **The keyboards** are in the instrument menu of a MIDI track. Pick a preset from the list at the top right of the instrument's panel.
 
-A mastering console that works like a 1960s record-cutting room. Choose one of two sounds with the **Chain** knob:
+## Learn the plug-ins
 
-- **West Coast '65:** bright, punchy and loud, with a smooth valve limiter.
-- **London '65:** softer and more polished, with a fast cutting-room limiter.
-
-Your audio runs through these sections, left to right on the console:
-
-| Section | What it does |
-|---|---|
-| Tape | The warmth, low-end bump and slight wobble of a tape machine |
-| Program EQ | Gentle bass and treble shaping |
-| Chamber | Echo from a real-sounding reverb room |
-| Limiter | Evens out the level and makes it louder |
-| Space | Widens the stereo while keeping the bass centred |
-| Cut | The final step to vinyl: tames harsh treble and keeps the bass in mono |
-| Output | Final level and a mono switch |
-
-Tape, Program EQ, Chamber, Limiter and Cut each have a green lamp. Click it to switch that section off.
-
-## Ambit
-
-A stereo widener. It adds a sense of space to the sides of the mix but leaves the centre and the bass alone.
-
-- **Space** sets how much width it adds.
-- **Distance** sets how far away the room sounds, from 0 to 30 feet.
-- **Auto** adjusts the width for you, aiming for the **Target** shown on the meter.
-- **Mono Guard** makes sure the mix sounds the same when played in mono.
-- The **Phase** lamp warns you if the width could make the mix lose level in mono.
-
-To use Ambit with Cutroom, load Cutroom's **Wide Hollywood for Ambit** preset, so the two don't both widen the mix.
+The **[plug-in guide](docs/plugins.md)** explains what each plug-in does, what its main controls are for, and how to play the keyboards.
 
 ## For developers
 
-The plug-ins are written in Rust. Run the tests with `cargo test`. The code is in `cutroom-dsp` (the sound), `cutroom` and `ambit` (the plug-ins and their panels).
+The plug-ins are written in Rust. The repository holds two separate Cargo workspaces:
+
+| Folder | What's inside | Run the tests |
+|---|---|---|
+| Main folder | `cutroom-dsp` (the sound of both effects), `cutroom` and `ambit` (the plug-ins and their panels) | `cargo test` |
+| `keyboards` | The five instruments, as AudiForm 2 and VST3 plug-ins | `cargo test -p keys-dsp` |
+
+Run each command from the folder it belongs to. The [keyboards page](keyboards/README.md#for-developers) covers that workspace's layout and build.
 
 ## Licence
 

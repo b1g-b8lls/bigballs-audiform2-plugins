@@ -1,0 +1,14 @@
+[package]
+name = "tonewheel-organ-af2"
+description = "A tonewheel organ with drawbars, percussion, scanner vibrato and a rotary speaker, for AudiForm 2"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+keys-af2 = { path = "../../keys-af2" }
+af2-plugin.workspace = true
