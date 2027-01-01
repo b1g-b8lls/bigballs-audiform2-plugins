@@ -1,0 +1,16 @@
+[package]
+name = "standalone"
+description = "Runs one of the instruments in its own window, without a DAW"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+keys-plugin = { path = "../keys-plugin" }
+nice-plug = { version = "0.4.2", features = ["standalone"] }
+tonewheel-organ = { path = "../plugins/tonewheel-organ" }
+ladder-mono = { path = "../plugins/ladder-mono" }
+grand-piano = { path = "../plugins/grand-piano" }
+string-machine = { path = "../plugins/string-machine" }
+funk-clav = { path = "../plugins/funk-clav" }

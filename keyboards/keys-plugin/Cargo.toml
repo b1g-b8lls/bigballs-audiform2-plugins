@@ -1,0 +1,13 @@
+[package]
+name = "keys-plugin"
+description = "Turns a keys-dsp engine into a VST3 and CLAP plugin with a painted panel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+keys-dsp = { path = "../keys-dsp" }
+nice-plug = "0.4.2"
+nice-plug-egui = "0.6.0"
+egui = { version = "0.37", default-features = false }

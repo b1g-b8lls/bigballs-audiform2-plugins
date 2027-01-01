@@ -1,0 +1,14 @@
+[tonewheel-organ]
+name = "Vintage Tonewheel Organ"
+
+[ladder-mono]
+name = "Vintage Ladder Mono"
+
+[grand-piano]
+name = "Vintage Grand"
+
+[string-machine]
+name = "Vintage String Machine"
+
+[funk-clav]
+name = "Vintage Funk Clav"

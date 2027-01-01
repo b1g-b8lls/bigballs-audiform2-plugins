@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["keys-dsp", "keys-plugin", "plugins/*", "keys-af2", "native/*", "xtask", "standalone"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+# AudiForm 2's plug-in kit (MIT OR Apache-2.0).
+af2-plugin = { git = "https://github.com/AudiFormer/AudiForm2", rev = "2b8c97ad159fead3e40ffb4941dc485f5f8bfcec" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[profile.dev]
+opt-level = 2
+
+# nice-plug 0.4.2 with one fix: on Linux, a parameter change while the panel was
+# opening could crash the host. Look for PATCHED in the vendored source.
+[patch.crates-io]
+nice-plug = { path = "vendor/nice-plug" }

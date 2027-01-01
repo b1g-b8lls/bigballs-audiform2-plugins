@@ -1,0 +1,12 @@
+[package]
+name = "keys-af2"
+description = "Turns a keys-dsp engine into a native AudiForm 2 instrument with the same painted panel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+keys-dsp = { path = "../keys-dsp" }
+af2-plugin.workspace = true
+ab_glyph = "0.2"

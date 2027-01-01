@@ -1,0 +1,69 @@
+# Plug-in guide
+
+What each plug-in does and how to use it. To install them, see the [main page](../README.md#install).
+
+- [Cutroom](#cutroom): the sound of a 1960s record
+- [Ambit](#ambit): a wider stereo mix
+- [Vintage keyboards](#vintage-keyboards): five instruments to play
+
+## Cutroom
+
+![Cutroom](cutroom.png)
+
+A mastering console that works like a 1960s record-cutting room. Choose one of two sounds with the **Chain** knob:
+
+- **West Coast '65:** bright, punchy and loud, with a smooth valve limiter.
+- **London '65:** softer and more polished, with a fast cutting-room limiter.
+
+Your audio runs through these sections, left to right on the console:
+
+| Section | What it does |
+|---|---|
+| Tape | The warmth, low-end bump and slight wobble of a tape machine |
+| Program EQ | Gentle bass and treble shaping |
+| Chamber | Echo from a real-sounding reverb room |
+| Limiter | Evens out the level and makes it louder |
+| Space | Widens the stereo while keeping the bass centred |
+| Cut | The final step to vinyl: tames harsh treble and keeps the bass in mono |
+| Output | Final level and a mono switch |
+
+Tape, Program EQ, Chamber, Limiter and Cut each have a green lamp. Click it to switch that section off.
+
+## Ambit
+
+![Ambit](ambit.png)
+
+A stereo widener. It adds a sense of space to the sides of the mix but leaves the centre and the bass alone.
+
+- **Space** sets how much width it adds.
+- **Distance** sets how far away the room sounds, from 0 to 30 feet.
+- **Auto** adjusts the width for you, aiming for the **Target** shown on the meter.
+- **Mono Guard** makes sure the mix sounds the same when played in mono.
+- The **Phase** lamp warns you if the width could make the mix lose level in mono.
+
+To use Ambit with Cutroom, load Cutroom's **Wide Hollywood for Ambit** preset, so the two don't both widen the mix.
+
+## Vintage keyboards
+
+![Vintage Tonewheel Organ, one of the five keyboards](keyboards.png)
+
+Five instruments with the sound of classic stage and studio keyboards. Everything you hear is calculated live; there are no samples.
+
+| Instrument | What it is |
+|---|---|
+| Vintage Tonewheel Organ | A drawbar organ with percussion, vibrato and a rotary speaker |
+| Vintage Ladder Mono | A fat three-oscillator synth that plays one note at a time |
+| Vintage Grand | Three pianos: concert grand, studio upright and felt upright |
+| Vintage String Machine | Strings and brass with a lush ensemble effect |
+| Vintage Funk Clav | Funky struck strings with wah and phaser |
+
+### Playing the keyboards
+
+- Drag a knob up or down. Hold Shift for fine steps, and double-click to reset.
+- The preset name at the top right opens the list; the arrows step through it.
+- The panel scales when you resize the window.
+- **Organ:** the mod wheel or the sustain pedal switches the rotary speaker between slow and fast. An expression pedal (CC 11) drives the preamp harder.
+- **Ladder Mono:** the mod wheel brings in vibrato or filter movement from oscillator 3 and noise. The pitch wheel bends two semitones. Low cut, Bass, Tone and Width shape the finished sound like a mixing desk, and do nothing until you turn them. The presets Wide octave bass, Snappy pulse bass and Deep stacked bass use them: play short notes around and below middle C, as they sound up to two octaves lower.
+- **Funk Clav:** set Wah to Mod wheel to play the wah by hand.
+
+To use the keyboards as VST3 plug-ins in other music software, see the [keyboards page](../keyboards/README.md#install-as-vst3).
