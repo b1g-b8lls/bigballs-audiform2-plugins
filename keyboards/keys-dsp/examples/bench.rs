@@ -35,6 +35,8 @@ fn main() {
     run::<mono::Mono>(&[40], &[("room", 5.0)]);
     run::<grand::Grand>(&ten, &[("room", 5.0)]);
     run::<grand::Grand>(&many, &[("room", 5.0)]);
+    run::<grand::Grand>(&many, &[("room", 5.0), ("model", 1.0)]);
+    run::<grand::Grand>(&many, &[("room", 5.0), ("model", 3.0)]);
     run::<strings::Strings>(&ten, &[("room", 5.0), ("phaser", 5.0)]);
     run::<clav::Clav>(&ten, &[("room", 5.0), ("phaser", 5.0), ("wah", 2.0)]);
 }

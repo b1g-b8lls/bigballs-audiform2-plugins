@@ -73,13 +73,13 @@ Adds up to four harmony voices to whatever plays through it. It works out the no
 
 ![Vintage Tonewheel Organ, one of the five keyboards](keyboards.png)
 
-Five instruments with the sound of classic stage and studio keyboards. Everything you hear is calculated live; there are no samples.
+Five instruments with the sound of classic stage and studio keyboards. Everything you hear is calculated live. Four of the six pianos are rebuilt from measurements of real ones, with their short hammer noises kept as recordings.
 
 | Instrument | What it is |
 |---|---|
 | Vintage Tonewheel Organ | A drawbar organ with percussion, vibrato and a rotary speaker |
 | Vintage Ladder Mono | A fat three-oscillator synth that plays one note at a time |
-| Vintage Grand | Three pianos: concert grand, studio upright and felt upright |
+| Vintage Grand | Six pianos, from a concert grand to a tack upright, with a choice of microphones |
 | Vintage String Machine | Strings and brass with a lush ensemble effect |
 | Vintage Funk Clav | Funky struck strings with wah and phaser |
 
@@ -90,6 +90,7 @@ Five instruments with the sound of classic stage and studio keyboards. Everythin
 - The panel scales when you resize the window.
 - **Organ:** the mod wheel or the sustain pedal switches the rotary speaker between slow and fast. An expression pedal (CC 11) drives the preamp harder.
 - **Ladder Mono:** the mod wheel brings in vibrato or filter movement from oscillator 3 and noise. The pitch wheel bends two semitones. Low cut, Bass, Tone and Width shape the finished sound like a mixing desk, and do nothing until you turn them. The presets Wide octave bass, Snappy pulse bass and Deep stacked bass use them: play short notes around and below middle C, as they sound up to two octaves lower.
+- **Grand:** the concert grand, recital grand, home upright and tack upright are rebuilt from real pianos; the studio and felt uprights are modelled. Mic type, Mic position and Distance place simulated microphones around any of them. "As recorded" with Distance at zero leaves the piano untouched.
 - **Funk Clav:** set Wah to Mod wheel to play the wah by hand.
 
 To use the keyboards as VST3 plug-ins in other music software, see the [keyboards page](../keyboards/README.md#install-as-vst3).
