@@ -1,6 +1,6 @@
 # Vintage keyboards
 
-Five instruments for [AudiForm 2](https://github.com/AudiFormer/AudiForm2) and for any music software that loads VST3 plug-ins. Everything you hear is calculated live; there are no samples.
+Five instruments for [AudiForm 2](https://github.com/AudiFormer/AudiForm2) and for any music software that loads VST3 plug-ins. Everything you hear is calculated live. Four of the six pianos are rebuilt from measurements of real ones, with their short hammer noises kept as recordings.
 
 The [plug-in guide](../docs/plugins.md#vintage-keyboards) describes each instrument and how to play it.
 
@@ -42,6 +42,10 @@ How the code is laid out:
 - `keys-af2` and `native/*`: the same for AudiForm 2, using its `af2-plugin` kit.
 - `face`: the panel layout and painting that both versions compile.
 - `vendor/nice-plug`: the [nice-plug](https://crates.io/crates/nice-plug) 0.4.2 framework (ISC licence) with one crash fix for Linux, marked `PATCHED`.
+
+## Credits
+
+The real pianos were measured from the [Versilian Community Sample Library](https://github.com/sgossner/VCSL), which is in the public domain (CC0).
 
 ## Licence
 

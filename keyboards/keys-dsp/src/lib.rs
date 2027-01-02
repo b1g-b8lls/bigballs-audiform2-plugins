@@ -5,6 +5,8 @@ pub mod clav;
 pub mod common;
 pub mod fx;
 pub mod grand;
+pub mod measured;
+pub mod mics;
 pub mod modal;
 pub mod mono;
 pub mod organ;

@@ -5,7 +5,7 @@ use super::panel_kit::*;
 pub static PANEL: Panel = Panel {
     size: (1120.0, 410.0),
     title: "Vintage Grand",
-    tagline: "felt hammers on modelled strings",
+    tagline: "real pianos, taken apart and rebuilt",
     theme: Theme {
         face: rgb(0x1c1a1b),
         face_low: rgb(0x0e0d0e),
@@ -25,6 +25,7 @@ pub static PANEL: Panel = Panel {
             Group { title: "Strings", rows: &[&[Item("decay", Knob), Item("detune", Knob), Item("resonance", Knob), Item("tune", Knob)]] },
         ]),
         (126.0, &[
+            Group { title: "Microphones", rows: &[&[Item("mic", Rotary), Item("mic_place", Rotary), Item("mic_distance", Knob)]] },
             Group { title: "Sound", rows: &[&[Item("tone", Big), Item("drive", Knob)]] },
             Group { title: "Space", rows: &[&[Item("width", Knob), Item("room", Knob)]] },
             Group { title: "Output", rows: &[&[Item("volume", Big)]] },

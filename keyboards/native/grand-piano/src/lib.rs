@@ -1,4 +1,4 @@
-//! A modelled hammer-and-string piano: concert grand, studio upright and felt upright
+//! Six pianos with a choice of microphones: four rebuilt from real ones, two modelled
 
 use keys_af2::{keys_dsp, panel_kit, Instrument, Native, Panel};
 

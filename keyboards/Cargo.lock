@@ -981,7 +981,7 @@ checksum = "8878864ba14bb86e818a412bfd6f18f9eabd4ec0f008a28e8f7eb61db532fcf9"
 
 [[package]]
 name = "funk-clav"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "keys-plugin",
  "nice-plug",
@@ -989,7 +989,7 @@ dependencies = [
 
 [[package]]
 name = "funk-clav-af2"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "af2-plugin",
  "keys-af2",
@@ -1095,7 +1095,7 @@ dependencies = [
 
 [[package]]
 name = "grand-piano"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "keys-plugin",
  "nice-plug",
@@ -1103,7 +1103,7 @@ dependencies = [
 
 [[package]]
 name = "grand-piano-af2"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "af2-plugin",
  "keys-af2",
@@ -1345,7 +1345,7 @@ dependencies = [
 
 [[package]]
 name = "keys-af2"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "ab_glyph",
  "af2-plugin",
@@ -1354,11 +1354,11 @@ dependencies = [
 
 [[package]]
 name = "keys-dsp"
-version = "0.3.0"
+version = "0.5.0"
 
 [[package]]
 name = "keys-plugin"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "egui",
  "keys-dsp",
@@ -1380,7 +1380,7 @@ dependencies = [
 
 [[package]]
 name = "ladder-mono"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "keys-plugin",
  "nice-plug",
@@ -1388,7 +1388,7 @@ dependencies = [
 
 [[package]]
 name = "ladder-mono-af2"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "af2-plugin",
  "keys-af2",
@@ -2552,7 +2552,7 @@ dependencies = [
 
 [[package]]
 name = "standalone"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "funk-clav",
  "grand-piano",
@@ -2565,7 +2565,7 @@ dependencies = [
 
 [[package]]
 name = "string-machine"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "keys-plugin",
  "nice-plug",
@@ -2573,7 +2573,7 @@ dependencies = [
 
 [[package]]
 name = "string-machine-af2"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "af2-plugin",
  "keys-af2",
@@ -2776,7 +2776,7 @@ checksum = "009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a"
 
 [[package]]
 name = "tonewheel-organ"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "keys-plugin",
  "nice-plug",
@@ -2784,7 +2784,7 @@ dependencies = [
 
 [[package]]
 name = "tonewheel-organ-af2"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "af2-plugin",
  "keys-af2",
@@ -3402,7 +3402,7 @@ checksum = "b9cc00251562a284751c9973bace760d86c0276c471b4be569fe6b068ee97a56"
 
 [[package]]
 name = "xtask"
-version = "0.3.0"
+version = "0.5.0"
 dependencies = [
  "nice-plug-xtask",
 ]

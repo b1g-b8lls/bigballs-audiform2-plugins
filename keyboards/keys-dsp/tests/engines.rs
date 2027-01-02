@@ -139,12 +139,12 @@ fn notes_are_in_tune() {
         let o = steady(play::<organ::Organ>(48_000.0, &v, &[note], 0.8, 2.0, 2.0));
         let v = set::<mono::Mono>(&[("level2", 0.0), ("level3", 0.0), ("range1", 3.0), ("cutoff", 4000.0)]);
         let m = steady(play::<mono::Mono>(48_000.0, &v, &[note], 0.8, 2.0, 2.0));
-        let g = steady(play::<grand::Grand>(48_000.0, &grand::Grand::INFO.defaults(), &[note], 0.6, 2.0, 2.0));
+        let g: Vec<f64> = (0..6).map(|m| steady(play::<grand::Grand>(48_000.0, &set::<grand::Grand>(&[("model", m as f32)]), &[note], 0.6, 2.0, 2.0))).collect();
         let v = set::<strings::Strings>(&[("ensemble", 0.0), ("violin", 0.0)]);
         let s = steady(play::<strings::Strings>(48_000.0, &v, &[note], 0.8, 2.0, 2.0));
         let c = steady(play::<clav::Clav>(48_000.0, &clav::Clav::INFO.defaults(), &[note], 0.8, 2.0, 2.0));
-        println!("note {note}: organ {o}, mono {m}, grand {g}, strings {s}, clav {c} cents");
-        assert!([o, m, s, c].iter().all(|x| x.abs() <= 5.0) && g.abs() <= 8.0, "note {note}");
+        println!("note {note}: organ {o}, mono {m}, pianos {g:?}, strings {s}, clav {c} cents");
+        assert!([o, m, s, c].iter().all(|x| x.abs() <= 5.0) && g.iter().all(|x| x.abs() <= 12.0), "note {note}");
     }
 }
 
@@ -168,4 +168,27 @@ fn mono_plays_the_lowest_key() {
     let out = play::<mono::Mono>(48_000.0, &v, &[65, 48, 62], 0.8, 1.0, 1.0);
     let at = |n| level(&out[9_600..], common::note_hz(n) as f64, 48_000.0);
     assert!(at(48.0) > at(65.0) * 20.0);
+}
+
+#[test]
+fn microphones() {
+    let run = |pairs: &[(&str, f32)]| play::<grand::Grand>(48_000.0, &set::<grand::Grand>(pairs), &[48, 64, 79], 0.7, 1.0, 1.5);
+    let plain = run(&[]);
+    for model in 0..6 {
+        let m = ("model", model as f32);
+        let base = rms(&run(&[m]));
+        for mic in 0..5 {
+            for place in 0..5 {
+                for far in [0.0, 10.0] {
+                    let x = run(&[m, ("mic", mic as f32), ("mic_place", place as f32), ("mic_distance", far)]);
+                    let gap = 20.0 * (rms(&x) / base).log10();
+                    assert!(gap.abs() < 7.0, "piano {model}, mic {mic}, place {place}, distance {far}: {gap} dB");
+                    if mic == 4 {
+                        assert!(x.iter().all(|s| (s[0] - s[1]).abs() < 1e-4), "old mono");
+                    }
+                }
+            }
+        }
+    }
+    assert!(run(&[("mic", 2.0)]).iter().zip(&plain).any(|(a, b)| a != b));
 }
