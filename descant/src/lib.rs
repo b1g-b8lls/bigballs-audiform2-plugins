@@ -202,7 +202,7 @@ pub struct Descant {
 impl Plugin for Descant {
     const INFO: Info = Info::new("com.b1g-b8lls.descant", "Descant")
         .vendor("b1g-b8lls")
-        .version("0.1.0")
+        .version("0.2.0")
         .category("Pitch")
         .layout(Layout::Stereo)
         .editor();

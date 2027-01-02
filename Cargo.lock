@@ -35,7 +35,7 @@ version = "0.1.0"
 
 [[package]]
 name = "descant"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "af2-plugin",
  "cutroom-dsp",
@@ -44,7 +44,7 @@ dependencies = [
 
 [[package]]
 name = "descant-dsp"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rustfft",
 ]

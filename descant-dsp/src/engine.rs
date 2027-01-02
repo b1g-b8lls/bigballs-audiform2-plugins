@@ -23,6 +23,8 @@ const BANDS: usize = 28;
 const PIECE: usize = 64;
 /// Notes weaker than this, next to the strongest, are not reported.
 const SHOWN: f32 = 0.25;
+/// Seconds a note takes to settle before it is reported.
+const SETTLE: f32 = 0.07;
 const ZERO: Complex32 = Complex32::new(0.0, 0.0);
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -162,6 +164,9 @@ pub struct Engine {
     bands: [f32; BANDS],
     key: KeyFinder,
     heard: Heard,
+    /// How long each note has lasted, 0 to 1, so that a flicker is not shown.
+    held: [[f32; 128]; VOICES + 1],
+    shown: Heard,
     /// Attack watch: energy of the current piece, its running average, and
     /// when the last attack came.
     piece: f32,
@@ -207,6 +212,8 @@ impl Engine {
             bands: [0.0; BANDS],
             key: KeyFinder::default(),
             heard: Heard::default(),
+            held: [[0.0; 128]; VOICES + 1],
+            shown: Heard::default(),
             piece: 0.0,
             floor: 0.0,
             prev: 0.0,
@@ -233,6 +240,8 @@ impl Engine {
         self.finder.reset();
         self.key.reset();
         self.heard = Heard::default();
+        self.shown = Heard::default();
+        self.held = [[0.0; 128]; VOICES + 1];
         (self.piece, self.floor, self.prev, self.attack) = (0.0, 0.0, 0.0, None);
     }
 
@@ -245,8 +254,26 @@ impl Engine {
         self.frame().n
     }
 
+    /// The notes that have lasted long enough to be worth showing.
     pub fn heard(&self) -> Heard {
-        self.heard
+        self.shown
+    }
+
+    fn steady(&mut self) {
+        let step = 1.0 - (-(self.frame().hop as f32) / (SETTLE * self.rate)).exp();
+        let Heard { input, voices } = self.heard;
+        let [a, b, c, d] = voices;
+        for (i, now) in [input, a, b, c, d].into_iter().enumerate() {
+            let mask = if i == 0 { &mut self.shown.input } else { &mut self.shown.voices[i - 1] };
+            for (n, h) in self.held[i].iter_mut().enumerate() {
+                *h += ((now >> n & 1) as f32 - *h) * step;
+                if *h > 0.65 {
+                    *mask |= 1 << n;
+                } else if *h < 0.25 {
+                    *mask &= !(1 << n);
+                }
+            }
+        }
     }
 
     /// See [`KeyFinder::best`].
@@ -274,6 +301,7 @@ impl Engine {
             self.now += 1;
             if self.now.is_multiple_of(hop as u64) {
                 self.analyse();
+                self.steady();
             }
         }
     }

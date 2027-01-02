@@ -110,14 +110,19 @@ fn main() {
     let text_fn = |id: u32, v: f32| Descant::param_text(id, v);
     let mut edits = Vec::new();
     let mut canvas = Canvas::new();
-    // A few frames so the lit keys reach full brightness.
+    // A few frames so that the roll fills.
     let mut raw: af2_plugin::abi::EditorInput = unsafe { std::mem::zeroed() };
-    for f in 0..40 {
-        // C major in the middle of the keyboard, with this preset's harmony.
-        let chord = if settings.melody { vec![72] } else { vec![60, 64, 67] };
-        let mut heard = Heard { input: [48, 60, 64, 67, 72].iter().fold(0, |m, n| m | 1 << n), ..Default::default() };
-        for (v, x) in settings.voices.iter().enumerate().filter(|(_, x)| x.on) {
-            chord.iter().for_each(|n| heard.voices[v] |= 1 << (n + settings.scale.shift(settings.key, *n, x.steps)));
+    for f in 0..105 {
+        // A few chords in C, with this preset's harmony.
+        let bar = [[48, 60, 64, 67], [45, 60, 64, 69], [53, 60, 65, 69], [43, 59, 62, 67]];
+        let chord = bar[(f / 22) % 4];
+        let mut heard = Heard::default();
+        if f % 22 < 19 {
+            heard.input = chord.iter().fold(0, |m, n| m | 1 << n);
+            let sung = if settings.melody { &chord[3..] } else { &chord[1..] };
+            for (v, x) in settings.voices.iter().enumerate().filter(|(_, x)| x.on) {
+                sung.iter().for_each(|n| heard.voices[v] |= 1 << (n + settings.scale.shift(settings.key, *n, x.steps)));
+            }
         }
         shown.store(heard, Some(0));
         raw.time = 1.0 + f as f64 * 0.05;
