@@ -4,6 +4,7 @@ What each plug-in does and how to use it. To install them, see the [main page](.
 
 - [Cutroom](#cutroom): the sound of a 1960s record
 - [Ambit](#ambit): a wider stereo mix
+- [Descant](#descant): harmony for chords and melodies
 - [Vintage keyboards](#vintage-keyboards): five instruments to play
 
 ## Cutroom
@@ -42,6 +43,30 @@ A stereo widener. It adds a sense of space to the sides of the mix but leaves th
 - The **Phase** lamp warns you if the width could make the mix lose level in mono.
 
 To use Ambit with Cutroom, load Cutroom's **Wide Hollywood for Ambit** preset, so the two don't both widen the mix.
+
+## Descant
+
+![Descant](descant.png)
+
+Adds up to four harmony voices to whatever plays through it. It works out the notes in a chord and moves each one by its own amount, so the harmony stays in your key: C-E-G with a third above becomes E-G-B. Use it on pianos and other keyboards, guitars, lead lines and vocals. It is not meant for drums or whole mixes.
+
+1. Put Descant on the track and press play.
+2. Set the **Key** and the scale under it. After a few seconds of music the panel also suggests a key; press **USE** to take it.
+3. Pick a preset, or switch on a voice and choose its interval, such as *3rd up* or *Octave down*.
+
+| Control | What it does |
+|---|---|
+| All notes / Melody only | Harmonise every note of a chord, or just the highest one |
+| Harmony from | Drag the pointer on the keyboard. Notes below it get no harmony, which keeps a pianist's left hand clear |
+| Level, Pan, Detune, Delay | The place of each voice in the mix. A little detune and delay makes it sound like another player |
+| Body | Keeps the instrument's own tone in the harmony, so high voices don't turn thin |
+| Tone, Drift | Darker or brighter voices, and how much they wander in pitch, like singers |
+| Original, Harmony, Output | The levels of what you played, the added voices, and both together |
+| Studio / Live | Studio is clearest and lags by about 90 ms, which AudiForm 2 makes up for on playback. Live halves the lag for playing through it, but low chords are less clear |
+
+- **Fixed maj** and **Fixed min** ignore the key and move every note by the same interval.
+- The keyboard lights up amber for the notes Descant hears and in each voice's colour for the notes it adds.
+- Presets leave your key as it is. **Close harmony quartet** and **Locked hands** put voices under the melody; **Barroom double** adds no new notes, only the detuned strings of an old upright.
 
 ## Vintage keyboards
 

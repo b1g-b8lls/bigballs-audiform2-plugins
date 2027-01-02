@@ -6,16 +6,16 @@
 set -e
 cd "$(dirname "$0")"
 export CARGO_TARGET_DIR="$PWD/target"
-cargo build --release -p cutroom -p ambit
+cargo build --release -p cutroom -p ambit -p descant
 
 case "$(uname -s)" in
     Darwin) dest="$HOME/Library/Application Support/Audiform2/plugins"; ext=dylib; pre=lib ;;
     MINGW*|MSYS*|CYGWIN*) dest="$APPDATA/Audiform2/plugins"; ext=dll; pre= ;;
     *) dest="${XDG_DATA_HOME:-$HOME/.local/share}/Audiform2/plugins"; ext=so; pre=lib ;;
 esac
-for p in cutroom ambit; do
+for p in cutroom ambit descant; do
     mkdir -p "$dest/presets/com.b1g-b8lls.$p"
     cp "target/release/${pre}$p.$ext" "$dest/"
     cp $p/presets/*.af2preset "$dest/presets/com.b1g-b8lls.$p/"
 done
-echo "Installed Cutroom and Ambit, with their presets, in $dest"
+echo "Installed Cutroom, Ambit and Descant, with their presets, in $dest"
