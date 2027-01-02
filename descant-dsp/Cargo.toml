@@ -1,0 +1,10 @@
+[package]
+name = "descant-dsp"
+description = "The sound engine of Descant: per-note harmony for chords and single lines"
+version = "0.2.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+rustfft = "6"
